@@ -30,7 +30,9 @@ const VARIABLES = [
   // IPv4 addresses: four numbers 0-255. Versions such as 1.2.3 have three parts.
   ['ip', /(?<![\p{L}\p{N}])(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?![\p{L}\p{N}])/gu],
   // Match whole versions before numbers, but leave four-part addresses alone.
-  ['version', /(?<![\p{L}\p{N}]|\d\.)\d+\.\d+\.\d+(?![\p{L}\p{N}]|\.\d)/gu],
+  // A leading v and a common prerelease tag belong to the version. Other suffixes, as in
+  // 1.2.3-linux, stay text.
+  ['version', /(?<![\p{L}\p{N}]|\d\.)v?\d+\.\d+\.\d+(?:-(?:alpha|beta|rc|pre|preview|dev|next|canary|nightly|snapshot)(?:[.-]?\d+(?:\.\d+)*)?)?(?![\p{L}\p{N}]|\.\d)/giu],
   ['date', /(?<![\p{L}\p{N}])\d{4}-\d{2}-\d{2}(?![\p{L}\p{N}])/gu],
   // Clock times, with one or two hour digits. A colon after a word stays notation.
   ['time', /(?<![\p{L}\p{N}:])(?:[01]?\d|2[0-3]):[0-5]\d(?![\p{L}\p{N}:])/gu],
